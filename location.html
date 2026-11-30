@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Locations | Majestic</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== CSS ==================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-main: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-accent-tint: #F7F3EE;
+      --text-dark: #1E1E1E;
+      --text-muted: #5A5A5A;
+      --primary-gold: #C87A28;
+      --primary-gold-hover: #A8621B;
+      --border-light: #EAE6DF;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+      --radius-md: 12px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      position: relative;
+      z-index: 5;
+      background: white;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo h2 {
+      font-size: 28px;
+    }
+
+    .logo span {
+      font-size: 25px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: var(--primary-gold);
+    }
+
+    .ham {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+      position: relative;
+      z-index: 6;
+    }
+
+    /* HERO */
+
+    .location-hero {
+      min-height: 75vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("Images/Maryland.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 30px 8%;
+    }
+
+    .location-hero .eyebrow {
+      color: #E6B878;
+      letter-spacing: 4px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .location-hero h1 {
+      font-size: clamp(40px, 7vw, 75px);
+      max-width: 900px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .location-hero p {
+      max-width: 650px;
+      color: #eeeeee;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 5px;
+      background: var(--primary-gold);
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--primary-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--primary-gold);
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    .intro h2 {
+      font-size: clamp(30px, 4vw, 45px);
+      margin: 15px 0;
+    }
+
+    .intro p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--text-muted);
+    }
+
+    /* LOCATION CARDS */
+
+    .branches {
+      padding: 30px 8% 100px;
+    }
+
+    .branches-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .branches-heading h2 {
+      font-size: clamp(30px, 4vw, 45px);
+      margin-top: 15px;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+    }
+
+    .branch-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-light);
+      transition: 0.3s;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .branch-image {
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .branch-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .branch-card:hover .branch-image img {
+      transform: scale(1.05);
+    }
+
+    .branch-content {
+      padding: 30px;
+    }
+
+    .branch-content h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .branch-content > p {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .branch-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .detail-icon {
+      font-size: 19px;
+      color: var(--primary-gold);
+    }
+
+    .detail p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .branch-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .outline-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border: 1px solid var(--primary-gold);
+      border-radius: 5px;
+      color: var(--primary-gold);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .outline-btn:hover {
+      background: var(--primary-gold);
+      color: white;
+    }
+
+    /* WHY VISIT US */
+
+    .experience {
+      padding: 100px 8%;
+      background: var(--bg-accent-tint);
+    }
+
+    .experience-heading {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .experience-heading h2 {
+      font-size: clamp(30px, 4vw, 45px);
+      margin-top: 15px;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .experience-card {
+      text-align: center;
+      padding: 40px 25px;
+      background: white;
+      border-radius: var(--radius-md);
+    }
+
+    .experience-card span {
+      font-size: 40px;
+    }
+
+    .experience-card h3 {
+      font-size: 23px;
+      margin: 20px 0 10px;
+    }
+
+    .experience-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* CTA */
+
+    .visit-cta {
+      padding: 100px 8%;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("Images/Story.jpg");
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      color: white;
+    }
+
+    .visit-cta h2 {
+      font-size: clamp(35px, 5vw, 55px);
+      margin-bottom: 20px;
+    }
+
+    .visit-cta p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #eeeeee;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #202020;
+      color: white;
+      padding: 80px 8% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #E6B878;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      color: #cccccc;
+      font-size: 14px;
+    }
+
+    .footer-column a {
+      display: block;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary-gold);
+    }
+
+    .footer-column p {
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      margin-top: 50px;
+      padding-top: 25px;
+      text-align: center;
+      color: #aaaaaa;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVENESS */
+
+    @media (max-width: 900px) {
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+
+      header {
+        padding: 18px 6%;
+      }
+
+      .logo h2 {
+        font-size: 24px;
+      }
+
+      .ham {
+        display: block;
+        color: var(--text-dark);
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .nav.active {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        padding: 80px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 35px;
+        background: linear-gradient(135deg, #1E1E1E, #5B3218, #C87A28);
+        z-index: 5;
+      }
+
+      .nav.active a {
+        color: white;
+        font-size: 22px;
+      }
+
+      .nav.active a:hover {
+        color: #E6B878;
+      }
+
+      .ham.active-ham {
+        color: white;
+      }
+
+      .location-hero {
+        min-height: 70vh;
+        padding: 30px 6%;
+      }
+
+      .intro {
+        padding: 75px 6%;
+      }
+
+      .branches {
+        padding: 20px 6% 75px;
+      }
+
+      .branch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .branch-image {
+        height: 250px;
+      }
+
+      .branch-content {
+        padding: 25px;
+      }
+
+      .branch-content h3 {
+        font-size: 27px;
+      }
+
+      .experience {
+        padding: 75px 6%;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-cta {
+        padding: 75px 6%;
+      }
+
+      footer {
+        padding: 65px 6% 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .footer-bottom {
+        margin-top: 35px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== HTML ==================== -->
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      <span>🧀</span>
+      <h2>Majestic</h2>
+    </div>
+
+    <button class="ham" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="location.html">Location</a>
+      <a href="About.html">About Us</a>
+      <a href="index.html#contact-us">Contact Us</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="location-hero">
+
+    <p class="eyebrow">FIND YOUR WAY TO MAJESTIC</p>
+
+    <h1>Find Your Perfect Dining Spot.</h1>
+
+    <p>
+      Wherever you are in Lagos, a memorable dining experience
+      is never too far away. Find your nearest Majestic and
+      let us make your next meal extraordinary.
+    </p>
+
+    <a href="#branches" class="btn">Explore Our Locations</a>
+
+  </section>
+
+
+  <!-- INTRO -->
+
+  <section class="intro">
+
+    <p class="eyebrow">OUR LOCATIONS</p>
+
+    <h2>Closer to You. Better Than Ever.</h2>
+
+    <p>
+      From the heart of Maryland to the elegance of Banana Island,
+      Majestic brings exceptional food, warm hospitality and
+      unforgettable moments to every location.
+    </p>
+
+  </section>
+
+
+  <!-- BRANCHES -->
+
+  <section class="branches" id="branches">
+
+    <div class="branches-heading">
+
+      <p class="eyebrow">COME EXPERIENCE US</p>
+
+      <h2>Find Your Nearest Majestic</h2>
+
+    </div>
+
+    <div class="branch-grid">
+
+      <!-- MARYLAND -->
+
+      <article class="branch-card">
+
+        <div class="branch-image">
+          <img src="Images/Maryland.jpg" alt="Majestic Maryland branch">
+        </div>
+
+        <div class="branch-content">
+
+          <h3>Maryland</h3>
+
+          <p>
+            A welcoming dining experience in the heart of Maryland,
+            perfect for family meals, casual dining and memorable moments.
+          </p>
+
+          <div class="branch-details">
+
+            <div class="detail">
+              <span class="detail-icon">📍</span>
+              <p>Maryland, Lagos, Nigeria</p>
+            </div>
+
+            <div class="detail">
+              <span class="detail-icon">🕒</span>
+              <p>Mon – Sat: 7AM – 9PM<br>
+                 Sun: 10AM – 7PM</p>
+            </div>
+
+            <div class="detail">
+              <span class="detail-icon">📞</span>
+              <p>+234 811 980 8726</p>
+            </div>
+
+          </div>
+
+          <div class="branch-buttons">
+
+            <a href="menu.html" class="btn">Order Now</a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Maryland+Lagos+Nigeria"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="outline-btn">Get Directions</a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- BANANA ISLAND -->
+
+      <article class="branch-card">
+
+        <div class="branch-image">
+          <img src="Images/Banana.jpg" alt="Majestic Banana Island branch">
+        </div>
+
+        <div class="branch-content">
+
+          <h3>Banana Island</h3>
+
+          <p>
+            Experience refined dining, exceptional flavours and
+            an atmosphere designed for special occasions and relaxation.
+          </p>
+
+          <div class="branch-details">
+
+            <div class="detail">
+              <span class="detail-icon">📍</span>
+              <p>Banana Island, Lagos, Nigeria</p>
+            </div>
+
+            <div class="detail">
+              <span class="detail-icon">🕒</span>
+              <p>Mon – Sat: 7AM – 9PM<br>
+                 Sun: 10AM – 7PM</p>
+            </div>
+
+            <div class="detail">
+              <span class="detail-icon">📞</span>
+              <p>+234 811 980 8726</p>
+            </div>
+
+          </div>
+
+          <div class="branch-buttons">
+
+            <a href="menu.html" class="btn">Order Now</a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Banana+Island+Lagos+Nigeria"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="outline-btn">Get Directions</a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY VISIT -->
+
+  <section class="experience">
+
+    <div class="experience-heading">
+
+      <p class="eyebrow">THE MAJESTIC EXPERIENCE</p>
+
+      <h2>More Than Just a Meal</h2>
+
+    </div>
+
+    <div class="experience-grid">
+
+      <div class="experience-card">
+
+        <span>🍽️</span>
+
+        <h3>Exceptional Dining</h3>
+
+        <p>
+          Every meal is thoughtfully prepared with quality
+          ingredients and a passion for unforgettable flavours.
+        </p>
+
+      </div>
+
+      <div class="experience-card">
+
+        <span>✨</span>
+
+        <h3>Comfort & Elegance</h3>
+
+        <p>
+          Enjoy a welcoming atmosphere designed to make
+          every visit relaxing, memorable and special.
+        </p>
+
+      </div>
+
+      <div class="experience-card">
+
+        <span>🤝</span>
+
+        <h3>Warm Hospitality</h3>
+
+        <p>
+          We believe great food deserves great service.
+          Our team is committed to making every visit worthwhile.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+
+  <section class="visit-cta">
+
+    <p class="eyebrow">YOUR TABLE AWAITS</p>
+
+    <h2>Good Food. Great Moments.</h2>
+
+    <p>
+      Whether you're dining with family, meeting friends
+      or simply treating yourself, Majestic is ready to welcome you.
+    </p>
+
+    <a href="menu.html" class="btn">Explore Our Menu</a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-grid">
+
+      <!-- QUICK LINKS -->
+
+      <div class="footer-column">
+
+        <h3>Quick Links</h3>
+
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="location.html">Location</a>
+        <a href="About.html">About Us</a>
+        <a href="index.html#contact-us">Contact Us</a>
+
+      </div>
+
+
+      <!-- SOCIAL -->
+
+      <div class="footer-column">
+
+        <h3>Connect</h3>
+
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">X</a>
+        <a href="#">TikTok</a>
+
+      </div>
+
+
+      <!-- HOURS -->
+
+      <div class="footer-column">
+
+        <h3>Opening Hours</h3>
+
+        <p>Monday – Saturday</p>
+        <p>7:00 AM – 9:00 PM</p>
+        <p>Sunday</p>
+        <p>10:00 AM – 7:00 PM</p>
+
+      </div>
+
+
+      <!-- CONTACT -->
+
+      <div class="footer-column">
+
+        <h3>Contact Us</h3>
+
+        <p>📞 +234 811 980 8726</p>
+        <p>✉️ info@majestic.com</p>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>&copy; 2026 Majestic. Designed by Ciciod.</p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const ham = document.querySelector(".ham");
+    const nav = document.querySelector(".nav");
+
+    ham.addEventListener("click", () => {
+
+      nav.classList.toggle("active");
+
+      const isOpen = nav.classList.contains("active");
+
+      ham.textContent = isOpen ? "✕" : "☰";
+
+      ham.classList.toggle("active-ham", isOpen);
+
+      ham.setAttribute("aria-expanded", isOpen);
+
+    });
+
+
+    // CLOSE MENU WHEN LINK IS CLICKED
+
+    const navLinks = document.querySelectorAll(".nav a");
+
+    navLinks.forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        nav.classList.remove("active");
+
+        ham.textContent = "☰";
+
+        ham.classList.remove("active-ham");
+
+        ham.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>

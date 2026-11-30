@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Cart | Majestic</title>
+
+
+  <!-- ================================
+       CSS
+  ================================= -->
+
+  <style>
+
+    /* =========================================
+       1. VARIABLES & RESET
+    ========================================= */
+
+    :root {
+      --bg-main: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-accent-tint: #F7F3EE;
+      --text-dark: #1E1E1E;
+      --text-muted: #5A5A5A;
+      --primary-gold: #C87A28;
+      --primary-gold-hover: #A8621B;
+      --border-light: #EAE6DF;
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+      --radius-md: 12px;
+      --radius-sm: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      font-weight: 600;
+    }
+
+
+    /* =========================================
+       2. HEADER & NAVIGATION
+    ========================================= */
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 18px 6%;
+
+      background-color: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+
+      border-bottom: 1px solid var(--border-light);
+
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      margin-right: 8px;
+    }
+
+    .header h2 {
+      font-size: 1.65rem;
+      margin-right: auto;
+    }
+
+    .ham {
+      display: none;
+      background: transparent;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: var(--primary-gold);
+    }
+
+    .nav.active {
+      z-index: 1;
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+
+      background-image: linear-gradient(
+        to right,
+        rgba(15,15,15,0.88),
+        rgba(15,15,15,0.65),
+        rgba(15,15,15,0.4),
+        rgba(15,15,15,0.3)
+      );
+
+      color: white;
+
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 70px;
+
+      justify-content: center;
+      height: 100vh;
+      gap: 40px;
+    }
+
+    .nav.active a {
+      color: white;
+    }
+
+
+    /* =========================================
+       3. CART HERO
+    ========================================= */
+
+    .cart-hero {
+      padding: 70px 6% 40px;
+      text-align: center;
+    }
+
+    .cart-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      margin-bottom: 12px;
+    }
+
+    .cart-hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+
+    /* =========================================
+       4. CART LAYOUT
+    ========================================= */
+
+    .cart-container {
+      padding: 30px 6% 90px;
+
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+
+      gap: 35px;
+
+      align-items: start;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 20px;
+
+      background-color: var(--bg-card);
+
+      padding: 20px;
+
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cart-item img {
+      width: 150px;
+      height: 150px;
+
+      object-fit: cover;
+
+      border-radius: var(--radius-md);
+    }
+
+    .cart-item-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .cart-item-details h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-details p {
+      color: var(--primary-gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .remove-btn {
+      background: transparent;
+      color: #B43A32;
+
+      margin-top: 12px;
+      align-self: flex-start;
+
+      font-size: 0.9rem;
+    }
+
+    .remove-btn:hover {
+      color: #7D211B;
+    }
+
+
+    /* =========================================
+       5. ORDER SUMMARY
+    ========================================= */
+
+    .summary {
+      background-color: var(--bg-card);
+
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+
+      padding: 28px;
+
+      box-shadow: var(--shadow-soft);
+
+      position: sticky;
+      top: 110px;
+    }
+
+    .summary h2 {
+      font-size: 1.7rem;
+      margin-bottom: 24px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+
+      margin-bottom: 16px;
+
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      color: var(--text-dark);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .summary hr {
+      border: none;
+      border-top: 1px solid var(--border-light);
+      margin: 20px 0;
+    }
+
+
+    /* =========================================
+       6. CUSTOMER DETAILS
+    ========================================= */
+
+    .customer-details {
+      margin-top: 25px;
+    }
+
+    .customer-details h3 {
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+
+    .customer-details input,
+    .customer-details textarea {
+      width: 100%;
+
+      padding: 14px;
+
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+
+      font-family: inherit;
+      font-size: 0.95rem;
+
+      background-color: var(--bg-main);
+
+      margin-bottom: 14px;
+
+      outline: none;
+    }
+
+    .customer-details input:focus,
+    .customer-details textarea:focus {
+      border-color: var(--primary-gold);
+    }
+
+    .customer-details textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+
+    /* =========================================
+       7. CHECKOUT BUTTON
+    ========================================= */
+
+    .order-btn {
+      display: block;
+      width: 100%;
+
+      padding: 15px;
+
+      background-color: var(--primary-gold);
+      color: white;
+
+      border-radius: var(--radius-sm);
+
+      font-size: 1rem;
+
+      margin-top: 20px;
+    }
+
+    .order-btn:hover {
+      background-color: var(--primary-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .order-btn:disabled {
+      background-color: #B8B8B8;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkout-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 14px;
+    }
+
+
+    /* =========================================
+       8. EMPTY CART
+    ========================================= */
+
+    .empty-cart {
+      text-align: center;
+
+      padding: 60px 20px;
+
+      background-color: var(--bg-card);
+
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+
+      box-shadow: var(--shadow-soft);
+    }
+
+    .empty-cart .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    .empty-cart h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .empty-cart p {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .browse-btn {
+      display: inline-block;
+
+      background-color: var(--primary-gold);
+      color: white;
+
+      padding: 13px 25px;
+      border-radius: var(--radius-sm);
+    }
+
+    .browse-btn:hover {
+      background-color: var(--primary-gold-hover);
+    }
+
+
+    /* =========================================
+       9. FOOTER & CONTACT
+    ========================================= */
+
+    .contact-us {
+      background-color: var(--bg-accent-tint);
+      border-top: 1px solid var(--border-light);
+
+      padding: 70px 6% 30px;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 36px;
+    }
+
+    .footer h4 {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      grid-row: 1;
+    }
+
+    .footer > div:not(.copyright) {
+      grid-row: 2;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .footer a:hover {
+      color: var(--primary-gold);
+    }
+
+    .footer .con {
+      width: 10px;
+      height: 10px;
+
+      border-radius: 50%;
+      background-color: var(--primary-gold);
+
+      margin-right: 8px;
+      padding: 0;
+    }
+
+    .footer hr {
+      grid-column: 1 / -1;
+
+      border: none;
+      border-top: 1px solid var(--border-light);
+
+      margin: 25px 0 10px;
+    }
+
+    .copyright {
+      grid-column: 1 / -1;
+
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .copyright a {
+      color: var(--primary-gold);
+      font-weight: 600;
+    }
+
+
+    /* =========================================
+       10. RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 900px) {
+
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+
+      .summary {
+        position: static;
+      }
+
+      .footer {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .footer h4,
+      .footer > div:not(.copyright) {
+        grid-row: auto;
+      }
+
+    }
+
+
+    @media (max-width: 680px) {
+
+      .ham {
+        display: block;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .cart-hero {
+        padding: 55px 6% 25px;
+      }
+
+      .cart-container {
+        padding: 25px 5% 70px;
+      }
+
+      .cart-item {
+        padding: 14px;
+        gap: 14px;
+      }
+
+      .cart-item img {
+        width: 110px;
+        height: 110px;
+      }
+
+      .cart-item-details h3 {
+        font-size: 1.1rem;
+      }
+
+      .cart-item-details p {
+        font-size: 1rem;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+  <!-- ========================================
+       1. HEADER
+  ========================================= -->
+
+  <header class="header">
+
+    <p class="logo">🧀</p>
+
+    <h2>Majestic</h2>
+
+    <button class="ham">☰</button>
+
+    <nav class="nav">
+
+      <a href="index.html">Home</a>
+
+      <a href="menu.html">Menu</a>
+
+      <a href="location.html">Location</a>
+
+      <a href="about.html">About Us</a>
+
+      <a href="index.html#contact-us">Contact Us</a>
+
+    </nav>
+
+  </header>
+
+
+
+  <!-- ========================================
+       2. CART HEADING
+  ========================================= -->
+
+  <section class="cart-hero">
+
+    <h1>Your Shopping Cart</h1>
+
+    <p>
+      Your favourite meals, just a few steps away.
+      Review your selections and get ready to enjoy something delicious.
+    </p>
+
+  </section>
+
+
+
+  <!-- ========================================
+       3. CART CONTENT
+  ========================================= -->
+
+  <main class="cart-container">
+
+    <section class="cart-items js-cart-items">
+
+    </section>
+
+
+    <!-- ORDER SUMMARY -->
+
+    <aside class="summary js-summary">
+
+      <h2>Order Summary</h2>
+
+      <div class="summary-row">
+
+        <span>Subtotal</span>
+
+        <span class="js-subtotal">₦0</span>
+
+      </div>
+
+      <div class="summary-row">
+
+        <span>Delivery Fee</span>
+
+        <span class="js-delivery">₦0</span>
+
+      </div>
+
+      <hr>
+
+      <div class="summary-row total">
+
+        <span>Total</span>
+
+        <span class="js-total">₦0</span>
+
+      </div>
+
+
+      <!-- CUSTOMER INFORMATION -->
+
+      <div class="customer-details">
+
+        <h3>Delivery Details</h3>
+
+        <input
+          type="text"
+          class="js-customer-name"
+          placeholder="Your full name"
+          required
+        >
+
+        <input
+          type="tel"
+          class="js-customer-phone"
+          placeholder="Your phone number"
+          required
+        >
+
+        <textarea
+          class="js-customer-address"
+          placeholder="Your delivery address"
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button class="order-btn js-order-btn">
+
+        Order Now via WhatsApp
+
+      </button>
+
+      <p class="checkout-note">
+
+        Your order will be sent to us through WhatsApp.
+
+      </p>
+
+    </aside>
+
+  </main>
+
+
+
+  <!-- ========================================
+       4. FOOTER
+  ========================================= -->
+
+  <section class="contact-us" id="contact-us">
+
+    <footer class="footer">
+
+
+      <h4>QUICK LINKS</h4>
+
+      <div>
+
+        <a href="index.html">Home</a>
+
+        <a href="menu.html">Our Menu</a>
+
+        <a href="location.html">Locations</a>
+
+        <a href="about.html">About Us</a>
+
+        <a href="menu.html">Order Now</a>
+
+      </div>
+
+
+      <h4>CONNECT</h4>
+
+      <div>
+
+        <a href="#">Instagram</a>
+
+        <a href="#">Facebook</a>
+
+        <a href="#">X</a>
+
+        <a href="#">TikTok</a>
+
+      </div>
+
+
+      <h4>OPENING HOURS</h4>
+
+      <div>
+
+        <p>Monday — Saturday: 7AM–9PM</p>
+
+        <p>Sunday: 10AM–7PM</p>
+
+      </div>
+
+
+      <h4>CONTACT US</h4>
+
+      <div>
+
+        <a href="https://wa.me/2348119808726⁠">
+          +2348119808726
+        </a>
+
+        <a href="mailto:info@majestic.com">
+          Send Email
+        </a>
+
+        <a href="index.html#contact-us">
+          Contact Section
+        </a>
+
+      </div>
+
+
+      <hr>
+
+
+      <div class="copyright">
+
+        &lt; &lt; &lt; &copy;
+
+        <a href="index.html">Ciciod</a>
+
+        &gt; &gt; &gt; 2026. All Rights Reserved
+
+      </div>
+
+    </footer>
+
+  </section>
+
+
+
+  <!-- ========================================
+       5. JAVASCRIPT
+  ========================================= -->
+
+  <script>
+
+
+    // ========================================
+    // 1. CART STORAGE
+    // ========================================
+
+    let cart = JSON.parse(localStorage.getItem("majesticCart")) || [];
+
+    const cartItemsContainer =
+      document.querySelector(".js-cart-items");
+
+    const summary =
+      document.querySelector(".js-summary");
+
+    const subtotalElement =
+      document.querySelector(".js-subtotal");
+
+    const deliveryElement =
+      document.querySelector(".js-delivery");
+
+    const totalElement =
+      document.querySelector(".js-total");
+
+    const orderButton =
+      document.querySelector(".js-order-btn");
+
+
+    // Demo delivery fee
+
+    const deliveryFee = 1500;
+
+
+
+    // ========================================
+    // 2. FORMAT MONEY
+    // ========================================
+
+    function formatMoney(amount) {
+
+      return "₦" + amount.toLocaleString("en-NG");
+
+    }
+
+
+
+    // ========================================
+    // 3. SAVE CART
+    // ========================================
+
+    function saveCart() {
+
+      localStorage.setItem(
+        "majesticCart",
+        JSON.stringify(cart)
+      );
+
+    }
+
+
+
+    // ========================================
+    // 4. DISPLAY CART ITEMS
+    // ========================================
+
+    function renderCart() {
+
+      cartItemsContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+
+        cartItemsContainer.innerHTML = `
+
+          <div class="empty-cart">
+
+            <div class="empty-icon">🛒</div>
+
+            <h2>Your Cart Is Empty</h2>
+
+            <p>
+              Looks like you haven't added any delicious meals yet.
+            </p>
+
+            <a href="menu.html" class="browse-btn">
+              Explore Our Menu
+            </a>
+
+          </div>
+
+        `;
+
+        summary.style.display = "none";
+
+        return;
+
+      }
+
+
+      summary.style.display = "block";
+
+
+      cart.forEach((item, index) => {
+
+        cartItemsContainer.innerHTML += `
+
+          <div class="cart-item">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-item-details">
+
+              <h3>${item.name}</h3>
+
+              <p>${formatMoney(item.price)}</p>
+
+              <button
+                class="remove-btn"
+                data-index="${index}"
+              >
+
+                Remove
+
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+
+      });
+
+
+      // Attach remove events
+
+      const removeButtons =
+        document.querySelectorAll(".remove-btn");
+
+
+      removeButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          const index = Number(button.dataset.index);
+
+          cart.splice(index, 1);
+
+          saveCart();
+
+          renderCart();
+
+        });
+
+      });
+
+
+      updateSummary();
+
+    }
+
+
+
+    // ========================================
+    // 5. UPDATE ORDER SUMMARY
+    // ========================================
+
+    function updateSummary() {
+
+      const subtotal = cart.reduce((sum, item) => {
+
+        return sum + item.price;
+
+      }, 0);
+
+
+      const fee = cart.length > 0 ? deliveryFee : 0;
+
+      const total = subtotal + fee;
+
+
+      subtotalElement.textContent = formatMoney(subtotal);
+
+      deliveryElement.textContent = formatMoney(fee);
+
+      totalElement.textContent = formatMoney(total);
+
+    }
+
+
+
+    // ========================================
+    // 6. WHATSAPP CHECKOUT
+    // ========================================
+
+    orderButton.addEventListener("click", () => {
+
+      if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+
+      }
+
+
+      const customerName =
+        document.querySelector(".js-customer-name").value.trim();
+
+      const customerPhone =
+        document.querySelector(".js-customer-phone").value.trim();
+
+      const customerAddress =
+        document.querySelector(".js-customer-address").value.trim();
+
+
+      if (!customerName || !customerPhone || !customerAddress) {
+
+        alert("Please fill in all your delivery details.");
+
+        return;
+
+      }
+
+
+      const subtotal = cart.reduce((sum, item) => {
+
+        return sum + item.price;
+
+      }, 0);
+
+
+      const fee = deliveryFee;
+
+      const total = subtotal + fee;
+
+
+      let message = `Hello Majestic! I would like to place an order.%0A%0A`;
+
+      message += `CUSTOMER DETAILS%0A`;
+
+      message += `Name: ${encodeURIComponent(customerName)}%0A`;
+
+      message += `Phone: ${encodeURIComponent(customerPhone)}%0A`;
+
+      message += `Address: ${encodeURIComponent(customerAddress)}%0A%0A`;
+
+
+      message += `ORDER DETAILS%0A`;
+
+
+      cart.forEach(item => {
+
+        message += `${encodeURIComponent(item.name)} - ${encodeURIComponent(formatMoney(item.price))}%0A`;
+
+      });
+
+
+      message += `%0ASubtotal: ${encodeURIComponent(formatMoney(subtotal))}%0A`;
+
+      message += `Delivery Fee: ${encodeURIComponent(formatMoney(fee))}%0A`;
+
+      message += `TOTAL: ${encodeURIComponent(formatMoney(total))}%0A%0A`;
+
+      message += `Please confirm my order. Thank you!`;
+
+
+      const whatsappNumber = "2348119808726";
+
+
+      const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${message}`;
+
+
+      window.open(whatsappURL, "_blank");
+
+    });
+
+
+
+    // ========================================
+    // 7. HAMBURGER MENU
+    // ========================================
+
+    const ham = document.querySelector(".ham");
+
+    const nav = document.querySelector(".nav");
+
+
+    ham.addEventListener("click", () => {
+
+      nav.classList.toggle("active");
+
+      ham.textContent =
+        nav.classList.contains("active") ? "✕" : "☰";
+
+    });
+
+
+
+    // ========================================
+    // 8. INITIAL DISPLAY
+    // ========================================
+
+    renderCart();
+
+
+  </script>
+
+</body>
+</html>

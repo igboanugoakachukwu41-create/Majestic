@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Majestic | Our Menu</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+	<!-- =========================================
+	     HTML SECTION
+	     HEADER & NAVIGATION
+	     ========================================= -->
+
+	<header class="header">
+
+		<p class="logo">🧀</p>
+		<h2>Majestic</h2>
+
+		<button class="ham" aria-label="Toggle navigation">☰</button>
+
+		<nav class="nav">
+			<a href="index.html">Home</a>
+			<a href="menu.html">Menu</a>
+			<a href="location.html">Location</a>
+			<a href="About.html">About Us</a>
+			<a href="index.html#contact-us">Contact Us</a>
+		</nav>
+
+	</header>
+
+
+	<!-- =========================================
+	     MENU HERO SECTION
+	     ========================================= -->
+
+	<section class="menu-hero">
+
+		<div class="hero-content">
+
+			<p class="eyebrow">THE MAJESTIC EXPERIENCE</p>
+
+			<h1>Good Food. Great Moments.</h1>
+
+			<p>
+				From rich Nigerian favourites to irresistible classics,
+				discover meals prepared to satisfy every craving.
+			</p>
+
+			<a href="#menu" class="hero-btn">Explore Our Menu</a>
+
+		</div>
+
+	</section>
+
+
+	<!-- =========================================
+	     FOOD GALLERY
+	     ========================================= -->
+
+	<section class="menu-section" id="menu">
+
+		<div class="menu-intro">
+
+			<p class="eyebrow">MADE FRESH. SERVED WITH LOVE.</p>
+
+			<h2>Discover Your Next Favourite</h2>
+
+			<p>
+				Explore our selection of delicious meals, carefully prepared
+				to bring flavour, satisfaction and a little joy to every bite.
+			</p>
+
+		</div>
+
+		<div class="menu-gallery js-menu-gallery">
+
+		</div>
+
+	</section>
+
+
+	<!-- =========================================
+	     ORDER CTA
+	     ========================================= -->
+
+	<section class="order-cta">
+
+		<h2>Good Food Is Just A Click Away.</h2>
+
+		<p>
+			Make your next meal memorable. Explore our menu and
+			discover something you'll love.
+		</p>
+
+		<a href="#menu" class="cta-btn">Explore The Menu</a>
+
+	</section>
+
+
+	<!-- =========================================
+	     FOOTER
+	     ========================================= -->
+
+	<section class="contact-us" id="contact-us">
+
+		<a href="cart.html" class="floating-cart js-floating-cart">
+
+  <span class="cart-icon">🛒</span>
+
+  <span class="cart-count js-cart-count">0</span>
+
+		</a>
+
+		<footer class="footer">
+
+			<div class="footer-column">
+
+				<h4 class="quick-links">QUICK LINKS</h4>
+
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="menu.html">Our Menu</a>
+					<a href="location.html">Locations</a>
+					<a href="About.html">About Us</a>
+					<a href="menu.html">Order Now</a>
+				</div>
+
+			</div>
+
+
+			<div class="footer-column">
+
+				<h4 class="connect">CONNECT</h4>
+
+				<div class="footer-links">
+
+					<a href="#" target="_blank">Instagram</a>
+					<a href="#" target="_blank">Facebook</a>
+					<a href="#" target="_blank">X</a>
+					<a href="#" target="_blank">TikTok</a>
+
+				</div>
+
+			</div>
+
+
+			<div class="footer-column">
+
+				<h4 class="hours">OPENING HOURS</h4>
+
+				<div class="footer-links">
+
+					<p>Monday – Saturday: 7AM – 9PM</p>
+					<p>Sunday: 10AM – 7PM</p>
+
+				</div>
+
+			</div>
+
+
+			<div class="footer-column">
+
+				<h4 class="contact">CONTACT US</h4>
+
+				<div class="footer-links">
+
+					<a href="tel:+2348119808726">+2348119808726</a>
+
+					<a href="mailto:info@majestic.com">Send Email</a>
+
+				</div>
+
+			</div>
+
+
+			<hr>
+
+			<div class="copyright">
+
+				&lt; &lt; &lt; &copy;
+				<a href="index.html">Ciciod</a>
+				&gt; &gt; &gt; 2026. All Rights Reserved
+
+			</div>
+
+		</footer>
+
+	</section>
+
+
+
+	<!-- =========================================
+	     CSS SECTION
+	     ========================================= -->
+
+
+	<style>
+
+	/* =========================================
+	   1. VARIABLES & RESET
+	   ========================================= */
+
+	:root {
+		--bg-main: #FAFAFA;
+		--bg-card: #FFFFFF;
+		--bg-accent-tint: #F7F3EE;
+		--text-dark: #1E1E1E;
+		--text-muted: #5A5A5A;
+		--primary-gold: #C87A28;
+		--primary-gold-hover: #A8621B;
+		--border-light: #EAE6DF;
+		--shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+		--shadow-hover: 0 14px 35px rgba(0, 0, 0, 0.09);
+		--radius-md: 12px;
+		--radius-sm: 20px;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 90px;
+	}
+
+	body {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		background-color: var(--bg-main);
+		color: var(--text-dark);
+		line-height: 1.6;
+	}
+
+	h1, h2, h3 {
+		font-family: 'Playfair Display', serif;
+		color: var(--text-dark);
+	}
+
+	a {
+		text-decoration: none;
+		color: inherit;
+		transition: color 0.3s ease;
+	}
+
+	button {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		cursor: pointer;
+		border: none;
+		border-radius: var(--radius-sm);
+		font-weight: 600;
+		transition: all 0.3s ease;
+	}
+
+
+	/* =========================================
+	   2. HEADER & NAVIGATION
+	   ========================================= */
+
+	.header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 18px 6%;
+		background-color: rgba(255, 255, 255, 0.96);
+		backdrop-filter: blur(8px);
+		border-bottom: 1px solid var(--border-light);
+		position: sticky;
+		top: 0;
+		z-index: 1000;
+	}
+
+	.header .logo {
+		font-size: 1.8rem;
+		margin-right: 8px;
+	}
+
+	.header h2 {
+		font-size: 1.65rem;
+		letter-spacing: 0.5px;
+		margin-right: auto;
+	}
+
+	.header > button {
+		display: none;
+		background: transparent;
+		font-size: 1.6rem;
+		color: var(--text-dark);
+	}
+
+	.nav {
+		display: flex;
+		gap: 32px;
+	}
+
+	.nav a {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--text-dark);
+		position: relative;
+	}
+
+	.nav a:hover {
+		color: var(--primary-gold);
+	}
+
+
+	/* =========================================
+	   3. MENU HERO SECTION
+	   ========================================= */
+
+	.menu-hero {
+		position: relative;
+		min-height: 65vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: flex-start;
+		padding: 80px 6%;
+
+		background-image:
+			linear-gradient(
+				to right,
+				rgba(0, 0, 0, 0.88),
+				rgba(15, 15, 15, 0.4),
+				rgba(15, 15, 15, 0.0),
+				rgba(15, 15, 15, 0.0)
+			),
+			url('Images/Beans.jpg');
+
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.hero-content {
+		max-width: 650px;
+	}
+
+	.eyebrow {
+		font-family: 'Plus Jakarta Sans', sans-serif;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 2.5px;
+		color: var(--primary-gold);
+		margin-bottom: 15px;
+	}
+
+	.menu-hero h1 {
+		color: white;
+		font-size: clamp(2.5rem, 5vw, 4rem);
+		line-height: 1.15;
+		margin-bottom: 20px;
+	}
+
+	.menu-hero p:not(.eyebrow) {
+		color: #F2F2F2;
+		font-size: 1.1rem;
+		max-width: 480px;
+		margin-bottom: 30px;
+	}
+
+	.hero-btn {
+		display: inline-block;
+		background-color: var(--primary-gold);
+		color: white;
+		padding: 14px 28px;
+		border-radius: 20px;
+		font-weight: 600;
+		transition: all 0.3s ease;
+	}
+
+	.hero-btn:hover {
+		background-color: var(--primary-gold-hover);
+		transform: translateY(-2px);
+	}
+
+
+	/* =========================================
+	   4. HAMBURGER OVERLAY
+	   ========================================= */
+
+	.nav.active {
+		z-index: 1;
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		background-image: linear-gradient(
+			to right,
+			rgba(15, 15, 15, 0.88),
+			rgba(15, 15, 15, 0.65),
+			rgba(15, 15, 15, 0.4),
+			rgba(15, 15, 15, 0.3)
+		);
+		color: white;
+		top: 0;
+		left: 0;
+		width: 100%;
+		padding: 70px;
+		justify-content: center;
+		height: 100vh;
+		gap: 40px;
+	}
+
+	.nav.active a {
+		color: white;
+	}
+
+	.ham {
+		z-index: 2;
+		position: relative;
+	}
+
+
+	/* =========================================
+	   5. MENU GALLERY
+	   ========================================= */
+
+	.menu-section {
+		padding: 90px 6%;
+		background-color: var(--bg-main);
+	}
+
+	.menu-intro {
+		text-align: center;
+		max-width: 650px;
+		margin: 0 auto 50px auto;
+	}
+
+	.menu-intro h2 {
+		font-size: 2.4rem;
+		line-height: 1.2;
+		margin-bottom: 15px;
+	}
+
+	.menu-intro > p:last-child {
+		color: var(--text-muted);
+	}
+
+	.menu-gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 28px;
+	}
+
+	.food-card {
+		background-color: var(--bg-card);
+		border: 1px solid var(--border-light);
+		border-radius: var(--radius-md);
+		padding: 18px;
+		box-shadow: var(--shadow-soft);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.food-card:hover {
+		transform: translateY(-6px);
+		box-shadow: var(--shadow-hover);
+	}
+
+	.food-card img {
+		width: 100%;
+		height: 220px;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+		margin-bottom: 16px;
+		background-color: var(--bg-accent-tint);
+	}
+
+	.food-card h3 {
+		font-size: 1.35rem;
+		margin-bottom: 6px;
+	}
+
+	.food-card p {
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--primary-gold);
+		margin-bottom: 18px;
+	}
+
+	.food-card button {
+		width: 100%;
+		padding: 11px;
+		font-size: 0.9rem;
+		margin-top: 8px;
+	}
+
+	.food-card .add-to-cart {
+		background-color: var(--bg-accent-tint);
+		color: var(--text-dark);
+		border: 1px solid var(--border-light);
+	}
+
+	.food-card .add-to-cart:hover {
+		background-color: #EFE8DE;
+	}
+
+	.food-card .order-now {
+		background-color: var(--primary-gold);
+		color: white;
+	}
+
+	.food-card .order-now:hover {
+		background-color: var(--primary-gold-hover);
+	}
+
+
+	/* =========================================
+	   6. ORDER CTA
+	   ========================================= */
+
+	.order-cta {
+		text-align: center;
+		padding: 80px 6%;
+		background-color: var(--bg-accent-tint);
+	}
+
+	.order-cta h2 {
+		font-size: 2.3rem;
+		margin-bottom: 15px;
+	}
+
+	.order-cta p {
+		color: var(--text-muted);
+		max-width: 550px;
+		margin: 0 auto 25px auto;
+	}
+
+	.cta-btn {
+		display: inline-block;
+		padding: 13px 25px;
+		background-color: var(--primary-gold);
+		color: white;
+		border-radius: 20px;
+		font-weight: 600;
+		transition: all 0.3s ease;
+	}
+
+	.cta-btn:hover {
+		background-color: var(--primary-gold-hover);
+		transform: translateY(-2px);
+	}
+
+
+	/* =========================================
+	   7. FOOTER
+	   ========================================= */
+
+	.contact-us {
+		background-color: var(--bg-accent-tint);
+		border-top: 1px solid var(--border-light);
+		padding: 70px 6% 30px 6%;
+	}
+
+	.footer {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 36px;
+	}
+
+	.footer h4 {
+		font-size: 0.9rem;
+		letter-spacing: 1.5px;
+		color: var(--text-dark);
+		margin-bottom: 14px;
+	}
+
+	.footer-column {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.footer-links {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.footer-links p {
+		margin: 0;
+	}
+
+	.footer a:hover {
+		color: var(--primary-gold);
+	}
+
+	.footer hr {
+		grid-column: 1 / -1;
+		border: none;
+		border-top: 1px solid var(--border-light);
+		margin: 25px 0 10px 0;
+	}
+
+	.copyright {
+		grid-column: 1 / -1;
+		text-align: center;
+		font-size: 0.88rem;
+		color: var(--text-muted);
+	}
+
+	.copyright a {
+		color: var(--primary-gold);
+		font-weight: 600;
+	}
+
+
+	/* =========================================
+	   8. RESPONSIVE DESIGN
+	   ========================================= */
+
+	@media (max-width: 900px) {
+
+		.footer {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+	}
+
+	@media (max-width: 680px) {
+
+		.header > button {
+			display: block;
+		}
+
+		.nav {
+			display: none;
+		}
+
+		.menu-hero {
+			min-height: 75vh;
+
+
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		.menu-hero h1 {
+			font-size: clamp(2.3rem, 10vw, 3.5rem);
+		}
+
+		.menu-section {
+			padding: 65px 5%;
+		}
+
+		.menu-intro h2 {
+			font-size: 2rem;
+		}
+
+		.menu-gallery {
+			grid-template-columns: 1fr;
+		}
+
+		.food-card img {
+			height: 250px;
+		}
+
+		.order-cta h2 {
+			font-size: 2rem;
+		}
+
+		.nav.active {
+			padding: 70px 40px;
+		}
+
+		.footer {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+
+	}
+
+		.floating-cart {
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+
+  width: 65px;
+  height: 65px;
+
+  background-color: #1E1E1E;
+  color: white;
+
+  border-radius: 50%;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2000;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.floating-cart.active {
+  display: flex;
+}
+
+.cart-icon {
+  font-size: 1.5rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  background-color: var(--primary-gold);
+  color: white;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+	</style>
+
+
+
+	<!-- =========================================
+	     JAVASCRIPT SECTION
+	     ========================================= -->
+
+
+	<script>
+
+	// ========================================
+// 1. MENU ITEMS
+// ========================================
+
+const menuItems = [
+  {
+    name: "Chicken Burger",
+    price: 8500,
+    image: "Images/Suya.jpg"
+  },
+
+  {
+    name: "Jollof Rice",
+    price: 7000,
+    image: "Images/Jollof.jpg"
+  },
+
+  {
+    name: "Pizza",
+    price: 12000,
+    image: "Images/Beans.jpg"
+  },
+
+  {
+    name: "Grilled Chicken",
+    price: 10000,
+    image: "Images/Chicken.jpg"
+  },
+
+  {
+    name: "Dodo",
+    price: 6500,
+    image: "Images/Dodo.jpg"
+  },
+
+  {
+    name: "Fish",
+    price: 9000,
+    image: "Images/Fish.jpg"
+  },
+
+  {
+    name: "Rice",
+    price: 7500,
+    image: "Images/Rice.jpg"
+  }
+];
+
+
+
+// ========================================
+// 2. DISPLAY FOOD CARDS
+// ========================================
+
+let menuHTML = "";
+
+menuItems.forEach((item, index) => {
+
+  menuHTML += `
+    <div class="food-card">
+
+      <img src="${item.image}" alt="${item.name}">
+
+      <h3>${item.name}</h3>
+
+      <p>₦${item.price.toLocaleString()}</p>
+
+      <button class="add-to-cart js-add-to-cart"
+      data-index="${index}">
+
+        Add to Cart
+
+      </button>
+
+      <button class="order-now">
+
+        Order Now
+
+      </button>
+
+    </div>
+  `;
+
+});
+
+document.querySelector(".js-menu-gallery").innerHTML = menuHTML;
+
+
+
+// ========================================
+// 3. CART STORAGE
+// ========================================
+
+let cart = JSON.parse(localStorage.getItem("majesticCart")) || [];
+
+
+
+// ========================================
+// 4. FLOATING CART
+// ========================================
+
+const floatingCart = document.querySelector(".js-floating-cart");
+
+const cartCount = document.querySelector(".js-cart-count");
+
+
+
+function updateCartDisplay() {
+
+  cartCount.textContent = cart.length;
+
+  floatingCart.classList.toggle("active", cart.length > 0);
+
+  localStorage.setItem("majesticCart", JSON.stringify(cart));
+
+}
+
+
+
+// ========================================
+// 5. ADD OR REMOVE ITEMS
+// ========================================
+
+const addButtons = document.querySelectorAll(".js-add-to-cart");
+
+
+addButtons.forEach((button) => {
+
+  const index = Number(button.dataset.index);
+
+  const item = menuItems[index];
+
+
+  // Check if item already exists in cart
+
+  const alreadyAdded = cart.some(cartItem => cartItem.name === item.name);
+
+
+  if (alreadyAdded) {
+
+    button.textContent = "Added to Cart";
+
+  }
+
+
+  button.addEventListener("click", () => {
+
+    const exists = cart.some(cartItem => cartItem.name === item.name);
+
+
+    if (exists) {
+
+      cart = cart.filter(cartItem => cartItem.name !== item.name);
+
+      button.textContent = "Add to Cart";
+
+    } 
+
+    else {
+
+      cart.push(item);
+
+      button.textContent = "Added to Cart";
+
+    }
+
+
+    updateCartDisplay();
+
+  });
+
+});
+
+
+
+// ========================================
+// 6. INITIAL CART DISPLAY
+// ========================================
+
+updateCartDisplay();
+
+
+
+// ========================================
+// 7. HAMBURGER MENU
+// ========================================
+
+let ham = document.querySelector(".ham");
+
+let nav = document.querySelector(".nav");
+
+
+ham.addEventListener("click", () => {
+
+  nav.classList.toggle("active");
+
+  ham.textContent = nav.classList.contains("active") ? "✕" : "☰";
+
+});
+	</script>
+
+</body>
+</html>
