@@ -3,25 +3,25 @@ const menuItems = [
   {
     name: "Chicken Burger",
     price: 8500,
-    image: "images/suya.jpg"
+    image: "Images/Suya.jpg"
   },
 
   {
     name: "Jollof Rice",
     price: 7000,
-    image: "images/jollof.jpg"
+    image: "Images/Jollof.jpg"
   },
 
   {
     name: "Pizza",
     price: 12000,
-    image: "images/Beans.jpg"
+    image: "Images/Beans.jpg"
   },
 
   {
     name: "Grilled Chicken",
     price: 10000,
-    image: "images/Chicken.jpg"
+    image: "Images/Chicken.jpg"
   }
 ];
 
@@ -37,7 +37,7 @@ menuItems.forEach((item, index) => {
   menuHTML += `
     <div class="food-card">
 
-      <img src="${item.image}" alt="${item.name}">
+      <img src="${item.image}" alt="${item.name}" loading="lazy">
 
       <h3>${item.name}</h3>
 
